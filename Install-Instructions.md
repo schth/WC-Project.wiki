@@ -4,14 +4,17 @@ Welcome to the WC-Project wiki!
 
 必要環境
 * Server Machine
+** Window PC or Mac
 ** Apache
 ** MySQL
 ** PHP
 * IoT Gateway
 ** Raspberry pi
 ** Python
-** MONOSTICK
+** [MoNoStick](https://mono-wireless.com/jp/products/MoNoStick/index.html)
 * Sensor
-** TWELITE DIP
+** [TWE-Lite-DIP](https://mono-wireless.com/jp/products/TWE-Lite-DIP/index.html)
+** リードスイッチと磁石
+** 抵抗1MΩ
 
 
