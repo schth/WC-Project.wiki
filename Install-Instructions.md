@@ -9,13 +9,13 @@ Welcome to the WC-Project wiki!
 * PHP
 
 * IoTゲートウェイ
-* Raspberry pi
-* Python
-* [MoNoStick](https://mono-wireless.com/jp/products/MoNoStick/index.html)
+    * Raspberry pi
+    * Python
+    * [MoNoStick](https://mono-wireless.com/jp/products/MoNoStick/index.html)
 
 * センサー
-* [TWE-Lite-DIP](https://mono-wireless.com/jp/products/TWE-Lite-DIP/index.html)
-* リードスイッチと磁石
-* 抵抗1MΩ
+ * [TWE-Lite-DIP](https://mono-wireless.com/jp/products/TWE-Lite-DIP/index.html)
+ * リードスイッチと磁石
+ * 抵抗1MΩ
 
 
