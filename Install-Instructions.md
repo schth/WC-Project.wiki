@@ -1,100 +1,121 @@
-Welcome to the WC-Project wiki!
+# Welcome to the WC-Project wiki!
+この資料はトイレ空室検知システム「Watcher of Compartment」を動かす為の手順をまとめた資料です。
+開発した人以外の人にももシステムの実装を挑戦して頂けるように、資料として残しておきます。
 
-トイレ空室検知システム「Watcher of Compartment」を動かす為の手順を紹介します。
+# ゴール
+知識はゼロから！とは言わないまでも、基礎を把握し、いろんなサイトを見ながら「Watcher of Compartment」を構築するまでをゴールとしています。
+
+# 対象の人
+サーバとかWebアプリを実装したことがないけど、軽く知識がある人
 
 # 必要環境
 * サーバーサイド
-    * Apache
-    * MySQL
-    * PHP
+    * [Apache HTTP Server](https://httpd.apache.org/download.cgi)
+    * [MySQL](https://www.mysql.com/downloads/)
+    * [PHP](http://php.net/downloads.php)
 * クライアントサイド
-    * IE or Chrome 
+    * ブラウザがあれば良い
 * IoTゲートウェイ
-    * Raspberry pi
-    * Python3
+    * [Raspberry pi](https://www.raspberrypi.org/)
+    * [Python3](https://www.python.org/downloads/)
     * [MoNoStick](https://mono-wireless.com/jp/products/MoNoStick/index.html)
 * センサー
     * [TWE-Lite-DIP](https://mono-wireless.com/jp/products/TWE-Lite-DIP/index.html)
-    * リードスイッチと磁石
+    * [リードスイッチ](http://akizukidenshi.com/catalog/g/gP-04025/)
     * 抵抗1MΩ
-	* [TWELITE R-トワイライター](https://mono-wireless.com/jp/products/TWE-LITE-R/index.html)
-    * コイン電池ホルダ
-	* コイン電池
-	* 14ピンソケット×2
+    * [TWELITE R-トワイライター](https://mono-wireless.com/jp/products/TWE-LITE-R/index.html)
+    * [ボタン電池基板取付用ホルダーＣＲ２０３２用](http://akizukidenshi.com/catalog/g/gP-00706/)
+    * [リチウム電池ＣＲ２０３２](http://akizukidenshi.com/catalog/g/gB-05694/)
+    * [ピンソケット（メス）１×１４](http://akizukidenshi.com/catalog/g/gC-00653/) 2個
 
 # セットアップ手順
+## サーバーのセットアップ
+PCをサーバーマシンとして稼働させるため、Apache、MySQL、PHPをインストールします。
 
-* サーバーのセットアップ
-PCをサーバーマシンとして稼働だせるため、Apache、MySQL、PHPをインストールします
 すぐにでも動かしてみたい方は[XAMPP](https://www.apachefriends.org/jp/index.html)をインストールしてください
 XAMPPとは、Webアプリケーション開発に欠かすことのできないソフトウェアとそれ以外にもあると便利なツールを、無料で一括インストールすることができるパッケージのことです。
-    * インストール手順
-	ソフトウェアのインストール手順は先人たちがまとめた物がたくさんありますので、今回の開発で参考したリンクを載せます。
-	    * [ApacheとPHPをWindows(64bit)にインストールする](http://www.jp.t2softworks.com/php/s401.htm)
-        * [MySQLのダウンロードとインストール - Windows環境](https://webkaru.net/mysql/install-windows/)
-	    * [MySQLの初期設定と動作確認 - Windows環境](https://webkaru.net/mysql/windows-confirmation/)
-	* ソースのデプロイ
-	Webアプリのソースはhtmlに格納されています。
-	Apacheのドキュメンルートを好きなフォルダに設定し、htmlフォルダの中身をコピーしてください
-	* DB構築
-    *　[MySQLの初期設定と動作確認 - Windows環境](https://webkaru.net/mysql/windows-confirmation/)
-　　　　DBへの動作確認が終わったあと、Databaseフォルダから、SQLを流して必要な表を構築していきます。
-* 動作確認
-Apache、MySQLを起動した状態で、ローカルでWebブラウザを起動し、localhostにアクセスします。以下の画面が表示されれた完成です。
 
-* IoTゲートウェイのセットアップ
-IoTゲートウェイのアプリケーションを動かすためにRaspberry piをセットアップします。
-NOOBSを使って、Raspberry piにOS「Raspbian(ラズビアン)」をインストールします。[第56回「改めましてラズベリーパイの基本！(1) Raspberry Pi　NOOBSインストール 2017年度版」](http://deviceplus.jp/hobby/raspberrypi_entry_056/)
-RaspbianにPython3をインストールします。
-Raspbianのターミナルを立ち上げ以下のコマンドを入力
+### インストール手順
+ソフトウェアのインストール手順は先人たちがまとめた物がたくさんありますので、今回の開発で参考したリンクを載せます。
+* [ApacheとPHPをWindows(64bit)にインストールする](http://www.jp.t2softworks.com/php/s401.htm)
+* [MySQLのダウンロードとインストール - Windows環境](https://webkaru.net/mysql/install-windows/)
+
+### Webアプリのリリース
+Webアプリのソースはhtmlに格納されています。
+Apacheのドキュメンルートを好きなフォルダに変更し、htmlフォルダ、とconfigフォルダをコピーしてください
+
+### DB構築
+* [MySQLの初期設定と動作確認 - Windows環境](https://webkaru.net/mysql/windows-confirmation/)
+DBへの動作確認が終わったあと、databaseフォルダから、create_db_schema.sql,create_user.sqlを流して必要なテーブルを作っていきます。
+テストデータが必要でしたら、insert_dumpdata.sqlも流してください。
+
+
+### 動作確認
+Apache、MySQLを起動した状態で、ローカルでWebブラウザを起動し、localhostにアクセスします。以下の画面が表示されれば完成です。
+
+## IoTゲートウェイのセットアップ
+IoTゲートウェイを構築します。IoTゲートウェイはRaspberry piとMoNoStickから構成されています。
+
+### IoTゲートウェイのアプリケーションを動かすためにRaspberry piをセットアップします。
+1. NOOBSを使って、Raspberry piにOS「Raspbian(ラズビアン)」をインストールします。
+[第56回「改めましてラズベリーパイの基本！(1) Raspberry Pi　NOOBSインストール 2017年度版」](http://deviceplus.jp/hobby/raspberrypi_entry_056/)
+1. RaspbianにPython3をインストールします。
+Raspbianのターミナルを立ち上げ以下のコマンドを入力します
 ```
 sudo apt-get update
 sudo apt-get python3
 ```
-python3のインストール後、versionを確認する
-pythonのライブラリーをインストール
-IoTGatewayフォルダのrequirements.txtを使います
+1. python3のインストール後、versionを確認します。合わせてpip3のバージョンも確認します。
+1. IoTゲートウェイのアプリケーションを動かすためのpythonのライブラリーをインストールします。
+必要なライブラリーはrequirements.txtに記載されています。pipコマンドを使って一括インストールします。
 ターミナルで以下のコマンドを実行して、パッケージを一括インストールします。
-`pip3 install requirements.txt`
-* MoNoStickのセットアップ
-[メーカー公式サイト](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/download.html)からMoNoStick用の無線タグアプリをダウンロードしてインストールします。
-ダウンロードしたファイルを解凍し、MoNoStickを親機として設定するため、App_Tag-Parent-BLUE-MONOSTICK.binをMoNoStickにインストールします。
-App_Tag-Parent-BLUE-MONOSTICK.binをMoNoStickに書き込むため、メーカー提供の[Windows 用 TWELITE プログラマ](https://mono-wireless.com/jp/products/TWE-APPS/LiteProg/index.html)を使います。
-* MoNoStickの設定変更
-MoNoStickをPCに接続し、TeraTermなど使ってPCから設定変更します。
-https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/interactive.html#parent
-UART出力の設定を0x00000020に変更し、UART出力をセミコロン区切り形式で出力させます。
-そのほかの設定はデフォルトのまま。
-* 動作確認
-IoTGatewayフォルダのファイルをRaspberry piの任意の場所に格納します。
-MoNoStickをRaspberry piに接続して、main.pyを実行します
-※IoTGatewayは初回起動時にサーバを接続するので、動作させるにはまずサーバサイドを稼働しておく必要がある。
+```
+pip3 install requirements.txt
+```
 
+### センサーと通信できるよう、MoNoStickをセットアップします
+1. [メーカー公式サイト](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/download.html)からMoNoStick用の無線タグアプリをダウンロードしてインストールします。
+1. MoNoStickをPCに接続します。
+1. ダウンロードしたファイルを解凍し、MoNoStickを親機として設定するため、App_Tag-Parent-BLUE-MONOSTICK.binをMoNoStickにインストールします。
+App_Tag-Parent-BLUE-MONOSTICK.binをMoNoStickに書き込むため、メーカー提供の書き込みソフト-[Windows 用 TWELITE プログラマ](https://mono-wireless.com/jp/products/TWE-APPS/LiteProg/index.html)を使います。
 
-* センサーのセットアップ
-* センサーの回路を作る
-プリント基板のガイドに合わせてパーツをハンダ付けする。
-プリント基板は今回のプロジェクトで設計したもの。回路設計ソフトのFritzingを使って確認できます（設計図はfritzingフォルダに格納している）
+### MoNoStickの設定を変更し、
+1. [親機の設定](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/interactive.html#parent)を参照し、MoNoStickをPCに接続し、TeraTermなど使ってインタラクティブモードに接続します。
+1. UART出力の設定を0x00000020に変更し、UART出力をセミコロン区切り形式で出力させます。そのほかの設定はデフォルトのまま。
 
+### 動作確認
+1. IoTGatewayフォルダの中の3ファイルをRaspberry piの任意の場所に格納します。3ファイルは同じ場所に格納する必要があります。
+1. MoNoStickをRaspberry piに接続して、main.pyを実行します。
+※IoTGatewayは初回起動時にサーバを接続するので、main.pyを実行する前にサーバを稼働しておく必要がある。
+
+## センサーのセットアップ
+IoTゲートウェイ(≒MoNoStick）と通信できるよう、センサー回路を作ります。
+
+### パーツのハンダ付け
+1. プリント基板のガイドに合わせてパーツをはめ込み、ハンダ付けします。
+プリント基板は今回のプロジェクトで設計したもの。回路設計ソフトのFritzingを使って確認できます。（設計のプロジェクトファイルはfritzingフォルダに格納しています）
 回路図
 ～図を貼る～
-
 組み立て
 ～図を貼る～
 
-TWE-Lite-DIPを設定する
-TWE-Lite-DIPとMoNoStickが通信できるよう設定変更する
-* メーカー公式の無線タグアプリのインストール
-TWE-Lite-DIPをTWELITE R-トワイライターに接続します。
-[メーカー公式サイト](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/download.html)からMoNoStick用の無線タグアプリをダウンロードしてインストールします。
-ダウンロードしたファイルを解凍し、TWE-Lite-DIPを親機として設定するため、App_Tag-EndDevice-BLUE.binをTWE-Lite-DIPにインストールします。
-アプリのインストールはMoNoStick同様メーカー提供の[Windows 用 TWELITE プログラマ](https://mono-wireless.com/jp/products/TWE-APPS/LiteProg/index.html)を使います。
-* インタラクティブモードでの設定変更
-TWE-Lite-DIPをTWELITE R-トワイライターに接続し、TeraTermからインタラクティブモードに接続します[メーカー公式手順](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/interactive.html#enddevice)
-設定例：
+### MoNoStick（親機）と通信できるようTWE-Lite-DIP（子機）をセットアップします。
+1. [TWELITE R-トワイライターの使い方](https://mono-wireless.com/jp/products/TWE-LITE-R/index.html)を参照し、TWE-Lite-DIPをTWELITE R-トワイライターに接続します。
+1. TWE-Lite-DIPとTWELITE R-トワイライターを接続した状態で、PCと接続します。
+1. [メーカー公式サイト](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/download.html)から無線タグアプリをダウンロードし、解凍します。
+1. TWE-Lite-DIPを子機として設定するため、App_Tag-EndDevice-BLUE.binをTWE-Lite-DIPにインストールします。
+アプリのインストールはMoNoStickのセットアップと同様、メーカー提供の[Windows 用 TWELITE プログラマ](https://mono-wireless.com/jp/products/TWE-APPS/LiteProg/index.html)を使います。
+
+### TWE-Lite-DIPの設定を変更します
+1. [子機の設定](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/interactive.html#enddevice)を参照し、TWE-Lite-DIPをTWELITE R-トワイライターに接続します。
+1. TeraTermから子機のインタラクティブモードに接続します
+子機がインタラクティブモードに入るには、M2(TWELITE 2525AはSETピン、TWELITE SWINGはSCピン)をGNDに接続をしておく必要があります。
+1. センサーモードをアナログに設定します。アプリケーションIDは親機と同じであることを確認してください。
 ～図を貼る～
-* 動作確認
+
+### 動作確認
 TWE-Lite-DIPとMoNoStickを使って動作確認します。
 TeratermでMonoStickに接続し、通信を待ち受ける状態にします。
-作成したセンサーに電池をセットします。
-正常に動作するとおよそ5秒間隔でMonoStickにデータが届きます。MoNoStickに届いたデータはTeratermに表示される。
+作成したセンサーに電池を投入します。
+正常に動作するとおよそ5秒間隔でMonoStickにデータが届きます。MoNoStickに届いたデータはTeratermに表示されます。
+MoNoStickが正しく受信できれば、オレンジ色のLEDが光ります。
