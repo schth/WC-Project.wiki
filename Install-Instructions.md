@@ -138,10 +138,11 @@ IoTゲートウェイ(≒MoNoStick）と通信できるよう、センサー回�
 ### パーツのハンダ付け
 1. プリント基板のガイドに合わせてパーツをはめ込み、ハンダ付けします。
 プリント基板は今回のプロジェクトで設計したもの。回路設計ソフトのFritzingを使って確認できます。（設計のプロジェクトファイルはfritzingフォルダに格納しています）
-回路図
-～図を貼る～
-組み立て
-～図を貼る～
+
+* 組み立て
+![プリント基板](https://user-images.githubusercontent.com/3949741/34977119-add49f4a-fadc-11e7-8d7d-6e1f9ca7ea73.jpg)
+* 回路図
+![回路図](https://user-images.githubusercontent.com/3949741/34977122-ae334d38-fadc-11e7-9100-02fc4821fd6a.jpg)
 
 ### MoNoStick（親機）と通信できるようTWE-Lite-DIP（子機）をセットアップします。
 1. [TWELITE R-トワイライターの使い方](https://mono-wireless.com/jp/products/TWE-LITE-R/index.html)を参照し、TWE-Lite-DIPをTWELITE R-トワイライターに接続します。
