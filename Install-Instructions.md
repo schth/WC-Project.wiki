@@ -129,14 +129,15 @@ MariaDB [wc]> select * from events;
 +--------+-----------+--------+---------------------+----------------+
 22 rows in set (0.08 sec)
 ```
+
 ### 動作確認
-Apache、MySQLを起動した状態で、ローカルでWebブラウザを起動し、(localhost)[localhost]にアクセスします。
+Apache、MySQLを起動した状態で、ローカルでWebブラウザを起動し、[localhost](http://localhost/)にアクセスします。
 Webページが無事表示されれば完了です。
 
 ## IoTゲートウェイのセットアップ
 IoTゲートウェイを構築します。IoTゲートウェイはRaspberry piとMoNoStickから構成されています。
 
-### IoTゲートウェイのアプリケーションを動かすためにRaspberry piをセットアップします。
+### Raspberry piのセットアップ
 ※Raspberry piを設定するには、キーボード、マウス、HDMIケーブルが必要となりますので、別途ご用意ください。
 1. NOOBSを使って、Raspberry piにOS「Raspbian(ラズビアン)」をインストールします。
 [第56回「改めましてラズベリーパイの基本！(1) Raspberry Pi　NOOBSインストール 2017年度版」](http://deviceplus.jp/hobby/raspberrypi_entry_056/)
@@ -146,7 +147,7 @@ Raspbianのターミナルを立ち上げ以下のコマンドを入力します
 sudo apt-get update
 sudo apt-get python3
 ```
-1. python3のインストール後、versionを確認します。合わせてpip3のバージョンも確認します。
+python3のインストール後、versionを確認します。合わせてpip3のバージョンも確認します。
 ```
 # pip3 -V
 pip 9.0.1
@@ -160,13 +161,13 @@ Python 3.6.0
 pip3 install requirements.txt
 ```
 
-### センサーと通信できるよう、MoNoStickをセットアップします
+### MoNoStickのセットアップ
 1. [メーカー公式サイト](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/download.html)からMoNoStick用の無線タグアプリをダウンロードしてインストールします。
 1. MoNoStickをPCに接続します。
 1. ダウンロードしたファイルを解凍し、MoNoStickを親機として設定するため、App_Tag-Parent-BLUE-MONOSTICK.binをMoNoStickにインストールします。
 App_Tag-Parent-BLUE-MONOSTICK.binをMoNoStickに書き込むため、メーカー提供の書き込みソフト-[Windows 用 TWELITE プログラマ](https://mono-wireless.com/jp/products/TWE-APPS/LiteProg/index.html)を使います。
 
-### MoNoStickの設定を変更し、
+### MoNoStickの設定変更
 1. [親機の設定](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/interactive.html#parent)を参照し、MoNoStickをPCに接続し、TeraTermなど使ってインタラクティブモードに接続します。
 1. UART出力の設定を0x00000020に変更し、UART出力をセミコロン区切り形式で出力させます。そのほかの設定はデフォルトのまま。
 
@@ -187,14 +188,14 @@ IoTゲートウェイ(≒MoNoStick）と通信できるよう、センサー回�
 * 回路図
 ![回路図](https://user-images.githubusercontent.com/3949741/34977122-ae334d38-fadc-11e7-9100-02fc4821fd6a.jpg)
 
-### MoNoStick（親機）と通信できるようTWE-Lite-DIP（子機）をセットアップします。
+### TWE-Lite-DIP（子機）のセットアップ
 1. [TWELITE R-トワイライターの使い方](https://mono-wireless.com/jp/products/TWE-LITE-R/index.html)を参照し、TWE-Lite-DIPをTWELITE R-トワイライターに接続します。
 1. TWE-Lite-DIPとTWELITE R-トワイライターを接続した状態で、PCと接続します。
 1. [メーカー公式サイト](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/download.html)から無線タグアプリをダウンロードし、解凍します。
 1. TWE-Lite-DIPを子機として設定するため、App_Tag-EndDevice-BLUE.binをTWE-Lite-DIPにインストールします。
 アプリのインストールはMoNoStickのセットアップと同様、メーカー提供の[Windows 用 TWELITE プログラマ](https://mono-wireless.com/jp/products/TWE-APPS/LiteProg/index.html)を使います。
 
-### TWE-Lite-DIPの設定を変更します
+### TWE-Lite-DIPの設定変更
 1. [子機の設定](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/interactive.html#enddevice)を参照し、TWE-Lite-DIPをTWELITE R-トワイライターに接続します。
 1. TeraTermから子機のインタラクティブモードに接続します
 子機がインタラクティブモードに入るには、M2(TWELITE 2525AはSETピン、TWELITE SWINGはSCピン)をGNDに接続をしておく必要があります。
@@ -204,6 +205,5 @@ IoTゲートウェイ(≒MoNoStick）と通信できるよう、センサー回�
 ### 動作確認
 TWE-Lite-DIPとMoNoStickを使って動作確認します。
 TeratermでMonoStickに接続し、通信を待ち受ける状態にします。
-作成したセンサーに電池を投入します。
-正常に動作するとおよそ5秒間隔でMonoStickにデータが届きます。MoNoStickに届いたデータはTeratermに表示されます。
-MoNoStickが正しく受信できれば、オレンジ色のLEDが光ります。
+作成したセンサーに電池を投入すると、およそ5秒間隔でMonoStickにデータが届きます。
+MoNoStickに届いたデータはTeratermに表示されます。また、MoNoStickが正しく受信できれば、オレンジ色のLEDが光ります。
