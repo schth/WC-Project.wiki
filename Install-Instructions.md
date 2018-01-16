@@ -88,6 +88,47 @@ mysql> \. insert_dumpdata.sql
 ...
 Query OK, 1 row affected (0.00 sec)
 ```
+* DB構築の確認
+```
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 2
+Server version: 10.1.29-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2017, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input state
+
+MariaDB [(none)]> use wc;
+Database changed
+MariaDB [wc]> select * from events;
++--------+-----------+--------+---------------------+----------------+
+| seq_id | sensor_id | status | upd_dt              | sensor_battery |
++--------+-----------+--------+---------------------+----------------+
+|     23 | 10e27d0   | N      | 2017-11-11 12:00:00 |           NULL |
+|     27 | 10e27d0   | Y      | 2017-11-11 12:10:10 |           NULL |
+|     29 | 10e27d0   | N      | 2017-11-11 12:20:30 |           NULL |
+|     35 | 10e27d0   | Y      | 2017-11-11 13:40:00 |           NULL |
+|     39 | 10e27d0   | N      | 2017-11-11 14:40:00 |           NULL |
+|     42 | 10e27d0   | Y      | 2017-11-11 15:15:00 |           NULL |
+|     25 | 10e29b1   | N      | 2017-11-11 12:00:00 |           NULL |
+|     30 | 10e29b1   | Y      | 2017-11-11 12:30:30 |           NULL |
+|     33 | 10e29b1   | N      | 2017-11-11 12:40:50 |           NULL |
+|     37 | 10e29b1   | Y      | 2017-11-11 14:10:00 |           NULL |
+|     41 | 10e29b1   | N      | 2017-11-11 15:10:00 |           NULL |
+|     44 | 10e29b1   | Y      | 2017-11-11 15:25:00 |           NULL |
+|     26 | 10e34ee   | N      | 2017-11-11 12:00:00 |           NULL |
+|     32 | 10e34ee   | Y      | 2017-11-11 12:40:40 |           NULL |
+|     34 | 10e34ee   | N      | 2017-11-11 12:50:00 |           NULL |
+|     38 | 10e34ee   | Y      | 2017-11-11 14:20:00 |           NULL |
+|     43 | 10e34ee   | N      | 2017-11-11 15:20:00 |           NULL |
+|     24 | 10e3533   | N      | 2017-11-11 12:00:00 |           NULL |
+|     28 | 10e3533   | Y      | 2017-11-11 12:20:20 |           NULL |
+|     31 | 10e3533   | N      | 2017-11-11 12:30:40 |           NULL |
+|     36 | 10e3533   | Y      | 2017-11-11 13:50:00 |           NULL |
+|     40 | 10e3533   | N      | 2017-11-11 14:50:00 |           NULL |
++--------+-----------+--------+---------------------+----------------+
+22 rows in set (0.08 sec)
+```
 ### 動作確認
 Apache、MySQLを起動した状態で、ローカルでWebブラウザを起動し、localhostにアクセスします。以下の画面が表示されれば完成です。
 
