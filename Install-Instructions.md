@@ -32,8 +32,8 @@
 ## サーバーのセットアップ
 PCをサーバーマシンとして稼働させるため、Apache、MySQL、PHPをインストールします。
 
-> すぐにでも動かしてみたい方は[XAMPP](https://www.apachefriends.org/jp/index.html)をインストールしてください
-> XAMPPとは、Webアプリケーション開発に欠かすことのできないソフトウェアとそれ以外にもあると便利なツールを、無料で一括インストールすることができるパッケージのことです。
+すぐにでも動かしてみたい方は[XAMPP](https://www.apachefriends.org/jp/index.html)をインストールしてください
+XAMPPとは、Webアプリケーション開発に欠かすことのできないソフトウェアとそれ以外にもあると便利なツールを、無料で一括インストールすることができるパッケージのことです。
 
 ### インストール手順
 ソフトウェアのインストール手順は先人たちがまとめた物がたくさんありますので、今回の開発で参考したリンクを載せます。
@@ -42,14 +42,52 @@ PCをサーバーマシンとして稼働させるため、Apache、MySQL、PHP�
 
 ### Webアプリのリリース
 Webアプリのソースはhtmlに格納されています。
-Apacheのドキュメンルートを好きなフォルダに変更し、htmlフォルダ、とconfigフォルダをコピーしてください
+Apacheのドキュメンルートを好きなフォルダに変更します。
+```
+httpd.conf
+
+(省略)
+# DocumentRoot: The directory out of which you will serve your
+# documents. By default, all requests are taken from this directory, but
+# symbolic links and aliases may be used to point to other locations.
+#
+DocumentRoot "C:\<好きな場所>\html"　←変更箇所
+<Directory "C:\<好きな場所>\html">　←変更箇所
+    #
+    # Possible values for the Options directive are "None", "All",
+    # or any combination of:
+    #   Indexes Includes FollowSymLinks SymLinksifOwnerMatch ExecCGI MultiViews
+(省略)
+```
+
+configフォルダとhtmlフォルダを同じ階層になるようソースをコピーします。
+```
+C:.<好きな場所>
+├─config
+└─html　←Apacheのドキュメンルート
+   ├─api
+   │  ├─compartment
+   │  ├─config
+   │  └─objects
+   ├─css
+   └─image
+```
 
 ### DB構築
 * [MySQLの初期設定と動作確認 - Windows環境](https://webkaru.net/mysql/windows-confirmation/)
-DBへの動作確認が終わったあと、databaseフォルダから、create_db_schema.sql,create_user.sqlを流して必要なテーブルを作っていきます。
-テストデータが必要でしたら、insert_dumpdata.sqlも流してください。
-
-
+DBへの動作確認が終わったあと、source コマンドまたは \. コマンドを使用して SQL スクリプトファイルを実行できます。
+```
+mysql> \. create_db_schema.sql
+...
+Query OK, 1 row affected (0.00 sec)
+mysql> \. create_user.sql
+...
+Query OK, 1 row affected (0.00 sec)
+mysql> \. insert_dumpdata.sql
+...
+...
+Query OK, 1 row affected (0.00 sec)
+```
 ### 動作確認
 Apache、MySQLを起動した状態で、ローカルでWebブラウザを起動し、localhostにアクセスします。以下の画面が表示されれば完成です。
 
@@ -66,6 +104,12 @@ sudo apt-get update
 sudo apt-get python3
 ```
 1. python3のインストール後、versionを確認します。合わせてpip3のバージョンも確認します。
+```
+# pip3 -V
+pip 9.0.1
+# python -V
+Python 3.6.0
+```
 1. IoTゲートウェイのアプリケーションを動かすためのpythonのライブラリーをインストールします。
 必要なライブラリーはrequirements.txtに記載されています。pipコマンドを使って一括インストールします。
 ターミナルで以下のコマンドを実行して、パッケージを一括インストールします。
@@ -110,7 +154,7 @@ IoTゲートウェイ(≒MoNoStick）と通信できるよう、センサー回�
 1. [子機の設定](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/interactive.html#enddevice)を参照し、TWE-Lite-DIPをTWELITE R-トワイライターに接続します。
 1. TeraTermから子機のインタラクティブモードに接続します
 子機がインタラクティブモードに入るには、M2(TWELITE 2525AはSETピン、TWELITE SWINGはSCピン)をGNDに接続をしておく必要があります。
-1. センサーモードをアナログに設定します。アプリケーションIDは親機と同じであることを確認してください。
+1. 子機のセンサーモードをアナログに指定します。アプリケーションIDは親機と同じであることを確認してください。
 ～図を貼る～
 
 ### 動作確認
@@ -119,6 +163,3 @@ TeratermでMonoStickに接続し、通信を待ち受ける状態にします。
 作成したセンサーに電池を投入します。
 正常に動作するとおよそ5秒間隔でMonoStickにデータが届きます。MoNoStickに届いたデータはTeratermに表示されます。
 MoNoStickが正しく受信できれば、オレンジ色のLEDが光ります。
-***
-
-***
