@@ -198,7 +198,7 @@ IoTゲートウェイ(≒MoNoStick）と通信できるよう、センサー回�
 ### TWE-Lite-DIPの設定変更
 1. [子機の設定](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/interactive.html#enddevice)を参照し、TWE-Lite-DIPをTWELITE R-トワイライターに接続します。
 1. TeraTermから子機のインタラクティブモードに接続します
-子機がインタラクティブモードに入るには、M2(TWELITE 2525AはSETピン、TWELITE SWINGはSCピン)をGNDに接続をしておく必要があります。
+> 子機がインタラクティブモードに入るには、M2(TWELITE 2525AはSETピン、TWELITE SWINGはSCピン)をGNDに接続をしておく必要があります。
 1. 子機のセンサーモードをアナログに指定します。アプリケーションIDは親機と同じであることを確認してください。
 ～図を貼る～
 
