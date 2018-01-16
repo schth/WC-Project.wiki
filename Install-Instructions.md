@@ -130,12 +130,14 @@ MariaDB [wc]> select * from events;
 22 rows in set (0.08 sec)
 ```
 ### 動作確認
-Apache、MySQLを起動した状態で、ローカルでWebブラウザを起動し、localhostにアクセスします。以下の画面が表示されれば完成です。
+Apache、MySQLを起動した状態で、ローカルでWebブラウザを起動し、(localhost)[localhost]にアクセスします。
+Webページが無事表示されれば完了です。
 
 ## IoTゲートウェイのセットアップ
 IoTゲートウェイを構築します。IoTゲートウェイはRaspberry piとMoNoStickから構成されています。
 
 ### IoTゲートウェイのアプリケーションを動かすためにRaspberry piをセットアップします。
+※Raspberry piを設定するには、キーボード、マウス、HDMIケーブルが必要となりますので、別途ご用意ください。
 1. NOOBSを使って、Raspberry piにOS「Raspbian(ラズビアン)」をインストールします。
 [第56回「改めましてラズベリーパイの基本！(1) Raspberry Pi　NOOBSインストール 2017年度版」](http://deviceplus.jp/hobby/raspberrypi_entry_056/)
 1. RaspbianにPython3をインストールします。
@@ -170,7 +172,7 @@ App_Tag-Parent-BLUE-MONOSTICK.binをMoNoStickに書き込むため、メーカ�
 
 ### 動作確認
 1. IoTGatewayフォルダの中の3ファイルをRaspberry piの任意の場所に格納します。3ファイルは同じ場所に格納する必要があります。
-1. MoNoStickをRaspberry piに接続して、main.pyを実行します。
+1. MoNoStickをRaspberry piのUSBポートに接続して、main.pyを実行します。
 ※IoTGatewayは初回起動時にサーバを接続するので、main.pyを実行する前にサーバを稼働しておく必要がある。
 
 ## センサーのセットアップ
