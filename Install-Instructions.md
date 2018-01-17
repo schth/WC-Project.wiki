@@ -191,6 +191,15 @@ MoNoStick（親機）の設定
 1. IoTGatewayフォルダの中の3ファイルをRaspberry piの任意の場所に格納します。3ファイルは同じ場所に格納する必要があります。
 1. MoNoStickをRaspberry piのUSBポートに接続して、main.pyを実行します。
 ※IoTGatewayは初回起動時にサーバを接続するので、main.pyを実行する前にサーバを稼働しておく必要がある。
+```
+C:\>python C:\work\WC-Project\IoTGateway\main.py
+input 0:        open COM1
+input 1:        open COM5
+input number of target port
+>> 1
+open >>>>>> COM5
+dict_keys(['10e27d0', '10e29b1', '10e34ee', '10e3533'])
+```
 
 ## センサーのセットアップ
 IoTゲートウェイ(≒MoNoStick）と通信できるよう、センサー回路を作ります。
