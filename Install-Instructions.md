@@ -208,6 +208,8 @@ TeratermでMonoStickに接続し、通信を待ち受ける状態にします。
 作成したセンサーに電池を投入すると、およそ5秒間隔でMonoStickにデータが届きます。
 MoNoStickに届いたデータはTeratermに表示されます。
 ```
+Tera Term VT
+
 ;92;  ←　MoNoStickの内部カウンター
 ;93;
 ;94;
