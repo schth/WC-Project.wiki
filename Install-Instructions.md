@@ -169,7 +169,23 @@ App_Tag-Parent-BLUE-MONOSTICK.binをMoNoStickに書き込むため、メーカ�
 
 ### MoNoStickの設定変更
 1. [親機の設定](https://mono-wireless.com/jp/products/TWE-APPS/App_Tag/interactive.html#parent)を参照し、MoNoStickをPCに接続し、TeraTermなど使ってインタラクティブモードに接続します。
-1. UART出力の設定を0x00000020に変更し、UART出力をセミコロン区切り形式で出力させます。そのほかの設定はデフォルトのまま。
+1. set Option Bitsを0x00000021(Simple Tag V3形式)に変更し、受信データをセミコロン区切られて形式で出力させます。
+そのほかの設定はデフォルトのまま。
+```
+MoNoStick（親機）の設定
+--- CONFIG/App_Tag V2-00-3/SID=0x810e2fa8/LID=0x00 ---
+ a: set Application ID (0x67726305)
+ c: set Channels (15)
+ x: set Tx Power (3)
+ b: set UART baud (38400)
+ B: set UART option (8N1)
+ k: set Enc Key (0xA5A5A5A5)
+ o: set Option Bits (0x00000021)
+---
+ S: save Configuration
+ R: reset to Defaults
+
+```
 
 ### 動作確認
 1. IoTGatewayフォルダの中の3ファイルをRaspberry piの任意の場所に格納します。3ファイルは同じ場所に格納する必要があります。
@@ -200,7 +216,26 @@ IoTゲートウェイ(≒MoNoStick）と通信できるよう、センサー回�
 1. TeraTermから子機のインタラクティブモードに接続します
 > 子機がインタラクティブモードに入るには、M2(TWELITE 2525AはSETピン、TWELITE SWINGはSCピン)をGNDに接続をしておく必要があります。
 1. 子機のセンサーモードをアナログに指定します。アプリケーションIDは親機と同じであることを確認してください。
-～図を貼る～
+```
+--- CONFIG/App_Tag V2-00-3/SID=0x810e3533/LID=0x00/RC=8344 ---
+ a: set Application ID (0x67726305)
+ i: set Device ID (--)
+ c: set Channels (15)
+ x: set Tx Power (13)
+ b: set UART baud (38400)
+ B: set UART option (8N1)
+ k: set Enc Key (0xA5A5A5A5)
+ o: set Option Bits (0x00000001)
+ d: set Sleep Dur (5000)
+ w: set Sensor Wait Dur (30)
+ m: set Sensor Mode (0x10) ←sensor Modeを0x10に設定
+ p: set Sensor Parameter (0)
+ P: set Sensor Parameter2 (  )
+---
+ S: save Configuration
+ R: reset to Defaults
+
+```
 
 ### 動作確認
 TWE-Lite-DIPとMoNoStickを使って動作確認します。
