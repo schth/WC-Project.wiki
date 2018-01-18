@@ -276,4 +276,4 @@ Tera Term VT
 ;108;
 ```
 
-また、MoNoStickが正しく受信できれば、オレンジ色のLEDが光ります。
+また、MoNoStickがデータを受信すると、オレンジ色のLEDが光ります。
